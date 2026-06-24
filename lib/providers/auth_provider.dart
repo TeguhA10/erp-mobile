@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user.dart';
 import '../services/auth_service.dart';
 import '../services/api_client.dart';
+import '../utils/error_handler.dart';
 
 class AuthProvider extends ChangeNotifier {
   final AuthService _authService = AuthService();
@@ -47,10 +48,17 @@ class AuthProvider extends ChangeNotifier {
       }
     } catch (e) {
       _user = null;
+      _errorMessage = ErrorHandler.getFriendlyMessage(e);
     } finally {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  /// Clears the currently stored error message and notifies listeners to rebuild the UI.
+  void clearErrorMessage() {
+    _errorMessage = null;
+    notifyListeners();
   }
 
   Future<bool> login(String email, String password) async {

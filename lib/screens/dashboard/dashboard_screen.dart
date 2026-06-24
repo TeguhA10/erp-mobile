@@ -9,6 +9,7 @@ import '../../services/purchase_order_service.dart';
 import '../../constants/colors.dart';
 import '../../widgets/app_drawer.dart';
 import '../../widgets/custom_loader.dart';
+import '../../app_routes.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -281,7 +282,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       const SizedBox(width: 8),
                       TextButton(
                         onPressed: () {
-                          Navigator.pushReplacementNamed(context, '/purchase-orders');
+                          Navigator.pushReplacementNamed(context, AppRoutes.purchaseOrders);
                         },
                         child: const Text('Review', style: TextStyle(color: AppColors.amberDark, fontWeight: FontWeight.bold)),
                       )

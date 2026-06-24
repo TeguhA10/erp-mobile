@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'api_client.dart';
 import '../models/user.dart';
+import '../utils/error_handler.dart';
 
 class AuthService {
   final ApiClient _client = ApiClient();
@@ -20,8 +21,7 @@ class AuthService {
         throw Exception(errorMsg);
       }
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Koneksi ke server gagal';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Koneksi ke server gagal'));
     }
   }
 
@@ -33,8 +33,13 @@ class AuthService {
         return User.fromJson(userData as Map<String, dynamic>);
       }
       return null;
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) {
+        return null;
+      }
+      rethrow;
     } catch (e) {
-      return null;
+      rethrow;
     }
   }
 

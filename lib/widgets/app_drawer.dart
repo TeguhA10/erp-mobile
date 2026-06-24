@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../constants/colors.dart';
+import '../app_routes.dart';
 
 class AppDrawer extends StatelessWidget {
   final String activeRoute;
@@ -108,8 +109,8 @@ class AppDrawer extends StatelessWidget {
                   context: context,
                   icon: Icons.dashboard_outlined,
                   label: 'Main Dashboard',
-                  route: '/dashboard',
-                  isActive: activeRoute == '/dashboard',
+                  route: AppRoutes.dashboard,
+                  isActive: activeRoute == AppRoutes.dashboard,
                 ),
 
                 // HRIS Submodule
@@ -120,37 +121,37 @@ class AppDrawer extends StatelessWidget {
                     context: context,
                     icon: Icons.analytics_outlined,
                     label: 'HRIS Stats',
-                    route: '/hris',
-                    isActive: activeRoute == '/hris',
+                    route: AppRoutes.hris,
+                    isActive: activeRoute == AppRoutes.hris,
                   ),
                   _buildDrawerItem(
                     context: context,
                     icon: Icons.people_outline,
                     label: 'Employees List',
-                    route: '/employees',
-                    isActive: activeRoute == '/employees',
+                    route: AppRoutes.employees,
+                    isActive: activeRoute == AppRoutes.employees,
                   ),
                   _buildDrawerItem(
                     context: context,
                     icon: Icons.account_tree_outlined,
                     label: 'Branch Hierarchy',
-                    route: '/branches',
-                    isActive: activeRoute == '/branches',
+                    route: AppRoutes.branches,
+                    isActive: activeRoute == AppRoutes.branches,
                   ),
                   _buildDrawerItem(
                     context: context,
                     icon: Icons.work_outline,
                     label: 'Position Hierarchy',
-                    route: '/positions',
-                    isActive: activeRoute == '/positions',
+                    route: AppRoutes.positions,
+                    isActive: activeRoute == AppRoutes.positions,
                   ),
                   if (user.isSuperadmin)
                     _buildDrawerItem(
                       context: context,
                       icon: Icons.manage_accounts_outlined,
                       label: 'Users Management',
-                      route: '/users',
-                      isActive: activeRoute == '/users',
+                      route: AppRoutes.users,
+                      isActive: activeRoute == AppRoutes.users,
                     ),
                 ],
 
@@ -162,22 +163,22 @@ class AppDrawer extends StatelessWidget {
                     context: context,
                     icon: Icons.analytics_outlined,
                     label: 'Purchasing Stats',
-                    route: '/purchasing',
-                    isActive: activeRoute == '/purchasing',
+                    route: AppRoutes.purchasing,
+                    isActive: activeRoute == AppRoutes.purchasing,
                   ),
                   _buildDrawerItem(
                     context: context,
                     icon: Icons.storefront_outlined,
                     label: 'Vendors Supplier',
-                    route: '/vendors',
-                    isActive: activeRoute == '/vendors',
+                    route: AppRoutes.vendors,
+                    isActive: activeRoute == AppRoutes.vendors,
                   ),
                   _buildDrawerItem(
                     context: context,
                     icon: Icons.inventory_2_outlined,
                     label: 'Items Catalog',
-                    route: '/items',
-                    isActive: activeRoute == '/items',
+                    route: AppRoutes.items,
+                    isActive: activeRoute == AppRoutes.items,
                   ),
                 ],
 
@@ -190,8 +191,8 @@ class AppDrawer extends StatelessWidget {
                   context: context,
                   icon: Icons.shopping_bag_outlined,
                   label: 'Purchase Orders',
-                  route: '/purchase-orders',
-                  isActive: activeRoute == '/purchase-orders',
+                  route: AppRoutes.purchaseOrders,
+                  isActive: activeRoute == AppRoutes.purchaseOrders,
                 ),
               ],
             ),
@@ -228,7 +229,7 @@ class AppDrawer extends StatelessWidget {
                 if (confirm == true) {
                   await authProvider.logout();
                   if (context.mounted) {
-                    Navigator.pushReplacementNamed(context, '/login');
+                    Navigator.pushReplacementNamed(context, AppRoutes.login);
                   }
                 }
               },

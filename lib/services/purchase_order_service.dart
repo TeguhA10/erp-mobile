@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'api_client.dart';
 import '../models/purchase_order.dart';
 import '../utils/type_parser.dart';
+import '../utils/error_handler.dart';
 
 class PurchaseOrderService {
   final ApiClient _client = ApiClient();
@@ -82,7 +83,7 @@ class PurchaseOrderService {
       }
       return {'data': <PurchaseOrder>[], 'meta': {'page': 1, 'limit': 10, 'total': 0, 'totalPages': 1}};
     } catch (e) {
-      throw Exception('Gagal memuat Purchase Order: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat Purchase Order'));
     }
   }
 
@@ -183,7 +184,7 @@ class PurchaseOrderService {
       }
       throw Exception('Purchase Order tidak ditemukan');
     } catch (e) {
-      throw Exception('Gagal memuat detail Purchase Order: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat detail Purchase Order'));
     }
   }
 
@@ -224,8 +225,7 @@ class PurchaseOrderService {
 
       return await getById(poId);
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal membuat Purchase Order';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal membuat Purchase Order'));
     }
   }
 
@@ -248,8 +248,7 @@ class PurchaseOrderService {
 
       return await getById(id);
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal memperbarui Purchase Order';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memperbarui Purchase Order'));
     }
   }
 
@@ -261,7 +260,7 @@ class PurchaseOrderService {
       }
       throw Exception('Gagal mengajukan Purchase Order');
     } catch (e) {
-      throw Exception('Gagal mengajukan Purchase Order: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal mengajukan Purchase Order'));
     }
   }
 
@@ -273,7 +272,7 @@ class PurchaseOrderService {
       }
       throw Exception('Gagal menyetujui Purchase Order');
     } catch (e) {
-      throw Exception('Gagal menyetujui Purchase Order: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal menyetujui Purchase Order'));
     }
   }
 
@@ -288,7 +287,7 @@ class PurchaseOrderService {
       }
       throw Exception('Gagal menolak Purchase Order');
     } catch (e) {
-      throw Exception('Gagal menolak Purchase Order: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal menolak Purchase Order'));
     }
   }
 
@@ -303,7 +302,7 @@ class PurchaseOrderService {
       }
       throw Exception('Gagal menerima Purchase Order');
     } catch (e) {
-      throw Exception('Gagal menerima Purchase Order: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal menerima Purchase Order'));
     }
   }
 
@@ -315,7 +314,7 @@ class PurchaseOrderService {
       }
       throw Exception('Gagal membatalkan Purchase Order');
     } catch (e) {
-      throw Exception('Gagal membatalkan Purchase Order: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal membatalkan Purchase Order'));
     }
   }
 }

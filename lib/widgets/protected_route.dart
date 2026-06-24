@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../constants/colors.dart';
+import '../app_routes.dart';
 
 /// Route guard widget that mirrors the fe-host ProtectedRoute.jsx behavior.
 ///
@@ -40,7 +41,7 @@ class ProtectedRoute extends StatelessWidget {
     // If not authenticated, redirect to login
     if (!authProvider.isAuthenticated || user == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        Navigator.pushReplacementNamed(context, '/login');
+        Navigator.pushReplacementNamed(context, AppRoutes.login);
       });
       return const SizedBox.shrink();
     }
@@ -98,7 +99,7 @@ class ProtectedRoute extends StatelessWidget {
                 const SizedBox(height: 24),
                 ElevatedButton.icon(
                   onPressed: () {
-                    Navigator.pushReplacementNamed(context, '/dashboard');
+                    Navigator.pushReplacementNamed(context, AppRoutes.dashboard);
                   },
                   icon: const Icon(Icons.arrow_back, size: 16),
                   label: const Text('Kembali ke Dashboard'),

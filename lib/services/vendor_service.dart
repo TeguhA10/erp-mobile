@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'api_client.dart';
 import '../models/vendor.dart';
+import '../utils/error_handler.dart';
 
 class VendorService {
   final ApiClient _client = ApiClient();
@@ -47,10 +48,8 @@ class VendorService {
         };
       }
       return {'data': <Vendor>[], 'meta': {'page': 1, 'limit': 10, 'total': 0, 'totalPages': 1}};
-    } on DioException catch (e) {
-      throw Exception(_friendlyError(e, 'memuat vendor'));
     } catch (e) {
-      throw Exception('Gagal memuat vendor: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat vendor'));
     }
   }
 
@@ -92,7 +91,7 @@ class VendorService {
       }
       throw Exception('Vendor tidak ditemukan');
     } catch (e) {
-      throw Exception('Gagal memuat detail vendor: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat detail vendor'));
     }
   }
 
@@ -118,8 +117,7 @@ class VendorService {
       }
       throw Exception('Gagal membuat vendor');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal membuat vendor';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal membuat vendor'));
     }
   }
 
@@ -145,8 +143,7 @@ class VendorService {
       }
       throw Exception('Gagal memperbarui vendor');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal memperbarui vendor';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memperbarui vendor'));
     }
   }
 
@@ -157,8 +154,7 @@ class VendorService {
         throw Exception('Gagal menonaktifkan vendor');
       }
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal menonaktifkan vendor';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal menonaktifkan vendor'));
     }
   }
 
@@ -178,31 +174,5 @@ class VendorService {
       'contact_person': contact,
       'phone': '-',
     };
-  }
-
-  /// Translates DioException into user-friendly error messages
-  String _friendlyError(DioException e, String action) {
-    switch (e.type) {
-      case DioExceptionType.connectionTimeout:
-      case DioExceptionType.sendTimeout:
-      case DioExceptionType.receiveTimeout:
-        return 'Koneksi ke server timeout. Silakan coba lagi.';
-      case DioExceptionType.connectionError:
-        return 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.';
-      case DioExceptionType.badResponse:
-        final statusCode = e.response?.statusCode ?? 0;
-        final serverMsg = e.response?.data is Map
-            ? (e.response?.data['message'] ?? '')
-            : '';
-        if (statusCode == 401) return 'Sesi Anda telah habis. Silakan login ulang.';
-        if (statusCode == 403) return 'Anda tidak memiliki izin untuk $action.';
-        if (statusCode == 404) return 'Data tidak ditemukan di server.';
-        if (serverMsg.isNotEmpty) return serverMsg;
-        return 'Server error ($statusCode). Silakan coba lagi.';
-      case DioExceptionType.cancel:
-        return 'Permintaan dibatalkan.';
-      default:
-        return 'Gagal $action. Silakan coba lagi.';
-    }
   }
 }

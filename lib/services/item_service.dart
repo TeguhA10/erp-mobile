@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'api_client.dart';
 import '../models/item.dart';
+import '../utils/error_handler.dart';
 
 class ItemService {
   final ApiClient _client = ApiClient();
@@ -50,7 +51,7 @@ class ItemService {
       }
       return {'data': <Item>[], 'meta': {'page': 1, 'limit': 10, 'total': 0, 'totalPages': 1}};
     } catch (e) {
-      throw Exception('Gagal memuat barang: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat barang'));
     }
   }
 
@@ -63,7 +64,7 @@ class ItemService {
       }
       throw Exception('Barang tidak ditemukan');
     } catch (e) {
-      throw Exception('Gagal memuat detail barang: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat detail barang'));
     }
   }
 
@@ -87,8 +88,7 @@ class ItemService {
       }
       throw Exception('Gagal membuat barang');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal membuat barang';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal membuat barang'));
     }
   }
 
@@ -112,8 +112,7 @@ class ItemService {
       }
       throw Exception('Gagal memperbarui barang');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal memperbarui barang';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memperbarui barang'));
     }
   }
 
@@ -124,8 +123,7 @@ class ItemService {
         throw Exception('Gagal menonaktifkan barang');
       }
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal menonaktifkan barang';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal menonaktifkan barang'));
     }
   }
 }

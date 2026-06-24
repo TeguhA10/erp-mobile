@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'api_client.dart';
 import '../models/branch.dart';
+import '../utils/error_handler.dart';
 
 class BranchService {
   final ApiClient _client = ApiClient();
@@ -14,7 +15,7 @@ class BranchService {
       }
       return [];
     } catch (e) {
-      throw Exception('Gagal memuat cabang: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat cabang'));
     }
   }
 
@@ -47,8 +48,7 @@ class BranchService {
       }
       throw Exception('Gagal membuat cabang');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal membuat cabang';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal membuat cabang'));
     }
   }
 
@@ -69,8 +69,7 @@ class BranchService {
       }
       throw Exception('Gagal memperbarui cabang');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal memperbarui cabang';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memperbarui cabang'));
     }
   }
 
@@ -81,8 +80,7 @@ class BranchService {
         throw Exception('Gagal menghapus cabang');
       }
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal menghapus cabang';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal menghapus cabang'));
     }
   }
 }

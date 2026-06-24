@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'api_client.dart';
 import 'position_service.dart';
 import '../models/employee.dart';
+import '../utils/error_handler.dart';
 
 class EmployeeService {
   final ApiClient _client = ApiClient();
@@ -99,7 +100,7 @@ class EmployeeService {
       
       return {'data': <Employee>[], 'meta': {'page': 1, 'limit': 10, 'total': 0, 'totalPages': 1}};
     } catch (e) {
-      throw Exception('Gagal memuat karyawan: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat karyawan'));
     }
   }
 
@@ -118,7 +119,7 @@ class EmployeeService {
       }
       throw Exception('Karyawan tidak ditemukan');
     } catch (e) {
-      throw Exception('Gagal memuat detail karyawan: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat detail karyawan'));
     }
   }
 
@@ -130,7 +131,7 @@ class EmployeeService {
       }
       throw Exception('Gagal memuat struktur organisasi');
     } catch (e) {
-      throw Exception('Gagal memuat struktur organisasi: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat struktur organisasi'));
     }
   }
 
@@ -156,8 +157,7 @@ class EmployeeService {
       }
       throw Exception('Gagal membuat karyawan');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal membuat karyawan';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal membuat karyawan'));
     }
   }
 
@@ -183,8 +183,7 @@ class EmployeeService {
       }
       throw Exception('Gagal memperbarui karyawan');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal memperbarui karyawan';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memperbarui karyawan'));
     }
   }
 
@@ -195,8 +194,7 @@ class EmployeeService {
         throw Exception('Gagal menghapus karyawan');
       }
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal menghapus karyawan';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal menghapus karyawan'));
     }
   }
 }

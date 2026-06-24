@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'api_client.dart';
 import '../models/position.dart';
+import '../utils/error_handler.dart';
 
 class PositionService {
   final ApiClient _client = ApiClient();
@@ -14,7 +15,7 @@ class PositionService {
       }
       return [];
     } catch (e) {
-      throw Exception('Gagal memuat jabatan: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat jabatan'));
     }
   }
 
@@ -27,7 +28,7 @@ class PositionService {
       }
       throw Exception('Jabatan tidak ditemukan');
     } catch (e) {
-      throw Exception('Gagal memuat detail jabatan: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat detail jabatan'));
     }
   }
 
@@ -40,7 +41,7 @@ class PositionService {
       }
       return [];
     } catch (e) {
-      throw Exception('Gagal memuat pohon jabatan: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat pohon jabatan'));
     }
   }
 
@@ -64,8 +65,7 @@ class PositionService {
       }
       throw Exception('Gagal membuat jabatan');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal membuat jabatan';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal membuat jabatan'));
     }
   }
 
@@ -89,8 +89,7 @@ class PositionService {
       }
       throw Exception('Gagal memperbarui jabatan');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal memperbarui jabatan';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memperbarui jabatan'));
     }
   }
 
@@ -101,8 +100,7 @@ class PositionService {
         throw Exception('Gagal menghapus jabatan');
       }
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal menghapus jabatan';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal menghapus jabatan'));
     }
   }
 

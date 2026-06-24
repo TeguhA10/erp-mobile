@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'api_client.dart';
 import '../models/user.dart';
+import '../utils/error_handler.dart';
 
 class UserService {
   final ApiClient _client = ApiClient();
@@ -14,7 +15,7 @@ class UserService {
       }
       return [];
     } catch (e) {
-      throw Exception('Gagal memuat daftar user: $e');
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memuat daftar user'));
     }
   }
 
@@ -36,8 +37,7 @@ class UserService {
       }
       throw Exception(response.data['message'] ?? 'Gagal membuat user');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal membuat user';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal membuat user'));
     }
   }
 
@@ -61,8 +61,7 @@ class UserService {
       }
       throw Exception(response.data['message'] ?? 'Gagal memperbarui user');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal memperbarui user';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal memperbarui user'));
     }
   }
 
@@ -77,8 +76,7 @@ class UserService {
       }
       throw Exception(response.data['message'] ?? 'Gagal mengubah status aktif user');
     } on DioException catch (e) {
-      final errorMsg = e.response?.data['message'] ?? 'Gagal mengubah status';
-      throw Exception(errorMsg);
+      throw AppException(ErrorHandler.getFriendlyMessage(e, fallback: 'Gagal mengubah status aktif user'));
     }
   }
 }
