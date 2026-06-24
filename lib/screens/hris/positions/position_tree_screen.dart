@@ -37,7 +37,7 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
       final tree = await _positionService.getTree();
       final flat = await _positionService.getAll();
       final branchList = await _branchService.getAll();
-      
+
       setState(() {
         _rootPositions = tree;
         _allFlatPositions = flat;
@@ -48,7 +48,9 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat jabatan: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal memuat jabatan: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -62,7 +64,9 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
     final formKey = GlobalKey<FormState>();
 
     // Remove current position from potential parent list to prevent cyclical loops
-    final potentialParents = _allFlatPositions.where((p) => position == null || p.id != position.id).toList();
+    final potentialParents = _allFlatPositions
+        .where((p) => position == null || p.id != position.id)
+        .toList();
 
     await showDialog(
       context: context,
@@ -70,10 +74,12 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
         return StatefulBuilder(
           builder: (context, setStateDialog) {
             return AlertDialog(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               title: Text(
                 position == null ? 'Tambah Jabatan Baru' : 'Ubah Jabatan',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               content: Form(
                 key: formKey,
@@ -82,45 +88,68 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('NAMA JABATAN', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('NAMA JABATAN',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: nameController,
                         style: const TextStyle(fontSize: 13),
-                        decoration: _buildInputDecoration('Cth: Senior IT Developer, SPV HR'),
-                        validator: (v) => v == null || v.trim().isEmpty ? 'Nama jabatan wajib diisi' : null,
+                        decoration: _buildInputDecoration(
+                            'Cth: Senior IT Developer, SPV HR'),
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? 'Nama jabatan wajib diisi'
+                            : null,
                       ),
                       const SizedBox(height: 12),
-
-                      const Text('CABANG PENEMPATAN', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('CABANG PENEMPATAN',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<int>(
-                        value: branchId,
+                        initialValue: branchId,
                         isExpanded: true,
-                        style: const TextStyle(fontSize: 13, color: AppColors.slate800),
+                        style: const TextStyle(
+                            fontSize: 13, color: AppColors.slate800),
                         decoration: _buildInputDecoration('Pilih Cabang'),
-                        items: _branches.map((b) => DropdownMenuItem<int>(
-                              value: b.id,
-                              child: Text(b.name, style: const TextStyle(fontSize: 13)),
-                            )).toList(),
+                        items: _branches
+                            .map((b) => DropdownMenuItem<int>(
+                                  value: b.id,
+                                  child: Text(b.name,
+                                      style: const TextStyle(fontSize: 13)),
+                                ))
+                            .toList(),
                         onChanged: (v) {
                           if (v != null) setStateDialog(() => branchId = v);
                         },
                       ),
                       const SizedBox(height: 12),
-
-                      const Text('ATASAN JABATAN (PARENT)', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('ATASAN JABATAN (PARENT)',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<int?>(
-                        value: parentId,
+                        initialValue: parentId,
                         isExpanded: true,
-                        style: const TextStyle(fontSize: 13, color: AppColors.slate800),
-                        decoration: _buildInputDecoration('Pilih jabatan atasan'),
+                        style: const TextStyle(
+                            fontSize: 13, color: AppColors.slate800),
+                        decoration:
+                            _buildInputDecoration('Pilih jabatan atasan'),
                         items: [
-                          const DropdownMenuItem<int?>(value: null, child: Text('Tidak Ada (Direktur/Paling Atas)', style: TextStyle(fontSize: 13))),
+                          const DropdownMenuItem<int?>(
+                              value: null,
+                              child: Text('Tidak Ada (Direktur/Paling Atas)',
+                                  style: TextStyle(fontSize: 13))),
                           ...potentialParents.map((p) => DropdownMenuItem<int?>(
                                 value: p.id,
-                                child: Text('${p.name} (Lvl ${p.level})', style: const TextStyle(fontSize: 13)),
+                                child: Text('${p.name} (Lvl ${p.level})',
+                                    style: const TextStyle(fontSize: 13)),
                               )),
                         ],
                         onChanged: (v) => setStateDialog(() => parentId = v),
@@ -130,9 +159,13 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
                 ),
               ),
               actions: [
-                TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
+                TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Batal')),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white),
                   onPressed: () async {
                     if (!formKey.currentState!.validate()) return;
                     Navigator.pop(context);
@@ -155,7 +188,9 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
                       if (mounted) {
                         setState(() => _isLoading = false);
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Gagal menyimpan: $e'), backgroundColor: AppColors.rose),
+                          SnackBar(
+                              content: Text('Gagal menyimpan: $e'),
+                              backgroundColor: AppColors.rose),
                         );
                       }
                     }
@@ -175,11 +210,15 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Hapus Jabatan?'),
-        content: Text('Apakah Anda yakin ingin menghapus jabatan "$name"? Karyawan dengan jabatan ini mungkin kehilangan data jabatan penempatannya.'),
+        content: Text(
+            'Apakah Anda yakin ingin menghapus jabatan "$name"? Karyawan dengan jabatan ini mungkin kehilangan data jabatan penempatannya.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+          TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Batal')),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.rose, foregroundColor: Colors.white),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.rose, foregroundColor: Colors.white),
             onPressed: () => Navigator.pop(context, true),
             child: const Text('Hapus'),
           ),
@@ -196,7 +235,9 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
         if (mounted) {
           setState(() => _isLoading = false);
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Gagal menghapus jabatan: $e'), backgroundColor: AppColors.rose),
+            SnackBar(
+                content: Text('Gagal menghapus jabatan: $e'),
+                backgroundColor: AppColors.rose),
           );
         }
       }
@@ -206,7 +247,8 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<AuthProvider>(context).user;
-    final bool canWrite = user != null && (user.isSuperadmin || user.isAdminHrd);
+    final bool canWrite =
+        user != null && (user.isSuperadmin || user.isAdminHrd);
 
     return Scaffold(
       backgroundColor: AppColors.slate50,
@@ -249,15 +291,23 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
     );
   }
 
-  Widget _buildPositionNodeWidget(Position pos, bool canWrite, {double depth = 0}) {
+  Widget _buildPositionNodeWidget(Position pos, bool canWrite,
+      {double depth = 0}) {
     final hasChildren = pos.children.isNotEmpty;
 
     Color levelColor;
     switch (pos.level) {
-      case 1: levelColor = AppColors.rose; break;
-      case 2: levelColor = AppColors.amber; break;
-      case 3: levelColor = AppColors.teal; break;
-      default: levelColor = AppColors.primary;
+      case 1:
+        levelColor = AppColors.rose;
+        break;
+      case 2:
+        levelColor = AppColors.amber;
+        break;
+      case 3:
+        levelColor = AppColors.teal;
+        break;
+      default:
+        levelColor = AppColors.primary;
     }
 
     return Container(
@@ -267,7 +317,8 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
         children: [
           // Row layout representing position node
           Container(
-            padding: EdgeInsets.only(left: 8 + (depth * 20), right: 8, top: 4, bottom: 4),
+            padding: EdgeInsets.only(
+                left: 8 + (depth * 20), right: 8, top: 4, bottom: 4),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
@@ -276,7 +327,9 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
             child: Row(
               children: [
                 Icon(
-                  hasChildren ? Icons.supervised_user_circle : Icons.person_outline,
+                  hasChildren
+                      ? Icons.supervised_user_circle
+                      : Icons.person_outline,
                   color: levelColor,
                   size: 18,
                 ),
@@ -290,21 +343,28 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
                           Expanded(
                             child: Text(
                               pos.name,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.slate800),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13,
+                                  color: AppColors.slate800),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           const SizedBox(width: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 1.5),
                             decoration: BoxDecoration(
                               color: levelColor.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
                               'Lvl ${pos.level}',
-                              style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: levelColor),
+                              style: TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.bold,
+                                  color: levelColor),
                             ),
                           )
                         ],
@@ -312,7 +372,8 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
                       const SizedBox(height: 2),
                       Text(
                         'Divisi: ${pos.division}',
-                        style: const TextStyle(fontSize: 10, color: AppColors.slate400),
+                        style: const TextStyle(
+                            fontSize: 10, color: AppColors.slate400),
                       ),
                     ],
                   ),
@@ -323,18 +384,20 @@ class _PositionTreeScreenState extends State<PositionTreeScreen> {
                     onPressed: () => _showPositionFormDialog(position: pos),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.delete_outline, color: AppColors.rose, size: 16),
+                    icon: const Icon(Icons.delete_outline,
+                        color: AppColors.rose, size: 16),
                     onPressed: () => _deletePosition(pos.id, pos.name),
                   ),
                 ]
               ],
             ),
           ),
-          
+
           // Render child positions recursively
           if (hasChildren) ...[
             const SizedBox(height: 4),
-            ...pos.children.map((child) => _buildPositionNodeWidget(child, canWrite, depth: depth + 1)),
+            ...pos.children.map((child) =>
+                _buildPositionNodeWidget(child, canWrite, depth: depth + 1)),
           ]
         ],
       ),

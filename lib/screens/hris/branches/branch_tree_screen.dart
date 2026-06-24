@@ -16,7 +16,7 @@ class BranchTreeScreen extends StatefulWidget {
 
 class _BranchTreeScreenState extends State<BranchTreeScreen> {
   final BranchService _branchService = BranchService();
-  
+
   List<Branch> _rootBranches = [];
   List<Branch> _allFlatBranches = [];
   bool _isLoading = true;
@@ -41,7 +41,9 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat cabang: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal memuat cabang: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -50,14 +52,17 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
   Future<void> _showBranchFormDialog({Branch? branch}) async {
     final nameController = TextEditingController(text: branch?.name ?? '');
     final codeController = TextEditingController(text: branch?.code ?? '');
-    final addressController = TextEditingController(text: branch?.address ?? '');
+    final addressController =
+        TextEditingController(text: branch?.address ?? '');
     int? parentId = branch?.parentId;
     bool isActive = branch?.isActive ?? true;
 
     final formKey = GlobalKey<FormState>();
 
     // Remove current branch from potential parent options to prevent cyclical reference
-    final potentialParents = _allFlatBranches.where((b) => branch == null || b.id != branch.id).toList();
+    final potentialParents = _allFlatBranches
+        .where((b) => branch == null || b.id != branch.id)
+        .toList();
 
     await showDialog(
       context: context,
@@ -65,10 +70,12 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
         return StatefulBuilder(
           builder: (context, setStateDialog) {
             return AlertDialog(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               title: Text(
                 branch == null ? 'Tambah Cabang Baru' : 'Ubah Cabang',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               content: Form(
                 key: formKey,
@@ -77,63 +84,88 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('KODE CABANG', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('KODE CABANG',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: codeController,
                         style: const TextStyle(fontSize: 13),
                         textCapitalization: TextCapitalization.characters,
                         decoration: _buildInputDecoration('Cth: HO, BDG, JKT'),
-                        validator: (v) => v == null || v.trim().isEmpty ? 'Kode wajib diisi' : null,
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? 'Kode wajib diisi'
+                            : null,
                       ),
                       const SizedBox(height: 12),
-
-                      const Text('NAMA CABANG', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('NAMA CABANG',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: nameController,
                         style: const TextStyle(fontSize: 13),
                         decoration: _buildInputDecoration('Cth: Kantor Pusat'),
-                        validator: (v) => v == null || v.trim().isEmpty ? 'Nama wajib diisi' : null,
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? 'Nama wajib diisi'
+                            : null,
                       ),
                       const SizedBox(height: 12),
-
-                      const Text('ALAMAT CABANG', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('ALAMAT CABANG',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: addressController,
                         style: const TextStyle(fontSize: 13),
                         decoration: _buildInputDecoration('Alamat jalan...'),
-                        validator: (v) => v == null || v.trim().isEmpty ? 'Alamat wajib diisi' : null,
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? 'Alamat wajib diisi'
+                            : null,
                       ),
                       const SizedBox(height: 12),
-
-                      const Text('CABANG INDUK (PARENT)', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('CABANG INDUK (PARENT)',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<int?>(
-                        value: parentId,
+                        initialValue: parentId,
                         isExpanded: true,
-                        style: const TextStyle(fontSize: 13, color: AppColors.slate800),
+                        style: const TextStyle(
+                            fontSize: 13, color: AppColors.slate800),
                         decoration: _buildInputDecoration('Pilih cabang induk'),
                         items: [
-                          const DropdownMenuItem<int?>(value: null, child: Text('Tidak Ada (Root Cabang)', style: TextStyle(fontSize: 13))),
+                          const DropdownMenuItem<int?>(
+                              value: null,
+                              child: Text('Tidak Ada (Root Cabang)',
+                                  style: TextStyle(fontSize: 13))),
                           ...potentialParents.map((b) => DropdownMenuItem<int?>(
                                 value: b.id,
-                                child: Text('${b.name} (${b.code})', style: const TextStyle(fontSize: 13)),
+                                child: Text('${b.name} (${b.code})',
+                                    style: const TextStyle(fontSize: 13)),
                               )),
                         ],
                         onChanged: (v) => setStateDialog(() => parentId = v),
                       ),
                       const SizedBox(height: 12),
-
                       if (branch != null) ...[
                         Row(
                           children: [
                             Checkbox(
                               value: isActive,
-                              onChanged: (v) => setStateDialog(() => isActive = v ?? true),
+                              onChanged: (v) =>
+                                  setStateDialog(() => isActive = v ?? true),
                             ),
-                            const Text('Status Aktif', style: TextStyle(fontSize: 13)),
+                            const Text('Status Aktif',
+                                style: TextStyle(fontSize: 13)),
                           ],
                         )
                       ]
@@ -147,7 +179,9 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
                   child: const Text('Batal'),
                 ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white),
                   onPressed: () async {
                     if (!formKey.currentState!.validate()) return;
                     Navigator.pop(context);
@@ -172,7 +206,9 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
                       if (mounted) {
                         setState(() => _isLoading = false);
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Gagal menyimpan: $e'), backgroundColor: AppColors.rose),
+                          SnackBar(
+                              content: Text('Gagal menyimpan: $e'),
+                              backgroundColor: AppColors.rose),
                         );
                       }
                     }
@@ -192,11 +228,15 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Hapus Cabang?'),
-        content: Text('Apakah Anda yakin ingin menghapus cabang "$name"? Semua sub-cabang terkait akan kehilangan cabang induknya.'),
+        content: Text(
+            'Apakah Anda yakin ingin menghapus cabang "$name"? Semua sub-cabang terkait akan kehilangan cabang induknya.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+          TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Batal')),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.rose, foregroundColor: Colors.white),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.rose, foregroundColor: Colors.white),
             onPressed: () => Navigator.pop(context, true),
             child: const Text('Hapus'),
           ),
@@ -213,7 +253,9 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
         if (mounted) {
           setState(() => _isLoading = false);
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Gagal menghapus cabang: $e'), backgroundColor: AppColors.rose),
+            SnackBar(
+                content: Text('Gagal menghapus cabang: $e'),
+                backgroundColor: AppColors.rose),
           );
         }
       }
@@ -223,7 +265,8 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<AuthProvider>(context).user;
-    final bool canWrite = user != null && (user.isSuperadmin || user.isAdminHrd);
+    final bool canWrite =
+        user != null && (user.isSuperadmin || user.isAdminHrd);
 
     return Scaffold(
       backgroundColor: AppColors.slate50,
@@ -266,7 +309,8 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
     );
   }
 
-  Widget _buildBranchNodeWidget(Branch branch, bool canWrite, {double depth = 0}) {
+  Widget _buildBranchNodeWidget(Branch branch, bool canWrite,
+      {double depth = 0}) {
     final hasChildren = branch.children.isNotEmpty;
 
     return Container(
@@ -276,7 +320,8 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
         children: [
           // Row layout representing branch node
           Container(
-            padding: EdgeInsets.only(left: 8 + (depth * 20), right: 8, top: 4, bottom: 4),
+            padding: EdgeInsets.only(
+                left: 8 + (depth * 20), right: 8, top: 4, bottom: 4),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
@@ -298,18 +343,26 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
                         children: [
                           Text(
                             branch.name,
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.slate800),
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                                color: AppColors.slate800),
                           ),
                           const SizedBox(width: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 1.5),
                             decoration: BoxDecoration(
                               color: AppColors.slate100,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
                               branch.code,
-                              style: const TextStyle(fontFamily: 'monospace', fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500),
+                              style: const TextStyle(
+                                  fontFamily: 'monospace',
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.slate500),
                             ),
                           )
                         ],
@@ -317,7 +370,8 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
                       const SizedBox(height: 2),
                       Text(
                         branch.address,
-                        style: const TextStyle(fontSize: 10, color: AppColors.slate400),
+                        style: const TextStyle(
+                            fontSize: 10, color: AppColors.slate400),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -330,18 +384,20 @@ class _BranchTreeScreenState extends State<BranchTreeScreen> {
                     onPressed: () => _showBranchFormDialog(branch: branch),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.delete_outline, color: AppColors.rose, size: 16),
+                    icon: const Icon(Icons.delete_outline,
+                        color: AppColors.rose, size: 16),
                     onPressed: () => _deleteBranch(branch.id, branch.name),
                   ),
                 ]
               ],
             ),
           ),
-          
+
           // Render child branches recursively
           if (hasChildren) ...[
             const SizedBox(height: 4),
-            ...branch.children.map((child) => _buildBranchNodeWidget(child, canWrite, depth: depth + 1)),
+            ...branch.children.map((child) =>
+                _buildBranchNodeWidget(child, canWrite, depth: depth + 1)),
           ]
         ],
       ),

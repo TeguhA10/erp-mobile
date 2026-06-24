@@ -68,7 +68,9 @@ class _ItemListScreenState extends State<ItemListScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat barang: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal memuat barang: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -85,14 +87,16 @@ class _ItemListScreenState extends State<ItemListScreen> {
   }
 
   String _formatRupiah(double val) {
-    final format = NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
+    final format =
+        NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
     return format.format(val);
   }
 
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<AuthProvider>(context).user;
-    final bool canWrite = user != null && (user.isSuperadmin || user.isAdminPurchasing);
+    final bool canWrite =
+        user != null && (user.isSuperadmin || user.isAdminPurchasing);
 
     return Scaffold(
       backgroundColor: AppColors.slate50,
@@ -105,7 +109,9 @@ class _ItemListScreenState extends State<ItemListScreen> {
         foregroundColor: AppColors.slate800,
         elevation: 0,
         actions: [
-          if (_selectedCategory.isNotEmpty || _selectedStatus.isNotEmpty || _searchController.text.isNotEmpty)
+          if (_selectedCategory.isNotEmpty ||
+              _selectedStatus.isNotEmpty ||
+              _searchController.text.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.filter_alt_off, color: AppColors.rose),
               onPressed: _clearFilters,
@@ -166,16 +172,22 @@ class _ItemListScreenState extends State<ItemListScreen> {
                         'Marketing',
                         'General',
                       ];
-                      if (_selectedCategory.isNotEmpty && !categories.contains(_selectedCategory)) {
+                      if (_selectedCategory.isNotEmpty &&
+                          !categories.contains(_selectedCategory)) {
                         categories.add(_selectedCategory);
                       }
                       return DropdownButton<String>(
                         value: _selectedCategory,
                         underline: const SizedBox.shrink(),
-                        style: const TextStyle(fontSize: 12, color: AppColors.slate700, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.slate700,
+                            fontWeight: FontWeight.bold),
                         items: [
-                          const DropdownMenuItem(value: '', child: Text('Kategori')),
-                          ...categories.map((cat) => DropdownMenuItem(value: cat, child: Text(cat))),
+                          const DropdownMenuItem(
+                              value: '', child: Text('Kategori')),
+                          ...categories.map((cat) =>
+                              DropdownMenuItem(value: cat, child: Text(cat))),
                         ],
                         onChanged: (val) {
                           if (val != null) {
@@ -199,15 +211,19 @@ class _ItemListScreenState extends State<ItemListScreen> {
             child: _isLoading
                 ? const CustomLoader()
                 : _items.isEmpty
-                    ? Center(
+                    ? const Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.inventory_2_outlined, size: 64, color: AppColors.slate300),
-                            const SizedBox(height: 16),
-                            const Text(
+                            Icon(Icons.inventory_2_outlined,
+                                size: 64, color: AppColors.slate300),
+                            SizedBox(height: 16),
+                            Text(
                               'Tidak ada data barang ditemukan',
-                              style: TextStyle(color: AppColors.slate500, fontSize: 14, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  color: AppColors.slate500,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
@@ -238,7 +254,10 @@ class _ItemListScreenState extends State<ItemListScreen> {
                 children: [
                   Text(
                     'Menampilkan ${_items.length} dari $_totalCount',
-                    style: const TextStyle(color: AppColors.slate500, fontSize: 11, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        color: AppColors.slate500,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold),
                   ),
                   Row(
                     children: [
@@ -253,7 +272,8 @@ class _ItemListScreenState extends State<ItemListScreen> {
                       ),
                       Text(
                         '$_currentPage / $_totalPages',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 12),
                       ),
                       IconButton(
                         icon: const Icon(Icons.chevron_right),
@@ -278,7 +298,8 @@ class _ItemListScreenState extends State<ItemListScreen> {
               onPressed: () async {
                 final result = await Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const ItemFormScreen()),
+                  MaterialPageRoute(
+                      builder: (context) => const ItemFormScreen()),
                 );
                 if (result == true) {
                   _fetchItems();
@@ -300,17 +321,21 @@ class _ItemListScreenState extends State<ItemListScreen> {
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.all(12),
-        leading: CircleAvatar(
+        leading: const CircleAvatar(
           radius: 22,
           backgroundColor: AppColors.tealLight,
-          child: const Icon(Icons.inventory_2_outlined, color: AppColors.teal, size: 20),
+          child:
+              Icon(Icons.inventory_2_outlined, color: AppColors.teal, size: 20),
         ),
         title: Row(
           children: [
             Expanded(
               child: Text(
                 item.name,
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.slate800),
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                    color: AppColors.slate800),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -328,18 +353,26 @@ class _ItemListScreenState extends State<ItemListScreen> {
                 children: [
                   Text(
                     'SKU: ${item.sku}',
-                    style: const TextStyle(fontFamily: 'monospace', fontSize: 11, color: AppColors.slate500, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 11,
+                        color: AppColors.slate500,
+                        fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(width: 12),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 6, vertical: 1.5),
                     decoration: BoxDecoration(
                       color: AppColors.slate100,
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
                       item.category,
-                      style: const TextStyle(fontSize: 9, color: AppColors.slate500, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                          fontSize: 9,
+                          color: AppColors.slate500,
+                          fontWeight: FontWeight.bold),
                     ),
                   )
                 ],
@@ -354,7 +387,10 @@ class _ItemListScreenState extends State<ItemListScreen> {
               const SizedBox(height: 4),
               Text(
                 'Harga: ${_formatRupiah(item.lastPrice)} / ${item.unit}',
-                style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.bold),
               )
             ],
           ),
@@ -365,7 +401,8 @@ class _ItemListScreenState extends State<ItemListScreen> {
                 onPressed: () async {
                   final result = await Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => ItemFormScreen(item: item)),
+                    MaterialPageRoute(
+                        builder: (context) => ItemFormScreen(item: item)),
                   );
                   if (result == true) {
                     _fetchItems();

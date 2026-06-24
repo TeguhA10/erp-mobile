@@ -81,34 +81,40 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
         _users = results[0] as List<User>;
         _branches = results[1] as List<Branch>;
         _positions = results[2] as List<Position>;
-        
+
         if (isEditMode) {
           final emp = widget.employee!;
           _nameController.text = emp.name;
           _nikController.text = emp.nomorIndukKaryawan;
           _addressController.text = emp.alamat;
-          
+
           _joinDateController.text = emp.tanggalGabung?.split('T')[0] ?? '';
-          _contractStartDateController.text = emp.contractStart?.split('T')[0] ?? '';
-          _contractEndDateController.text = emp.contractEnd?.split('T')[0] ?? '';
-          
+          _contractStartDateController.text =
+              emp.contractStart?.split('T')[0] ?? '';
+          _contractEndDateController.text =
+              emp.contractEnd?.split('T')[0] ?? '';
+
           _selectedUserId = emp.userId;
           _selectedBranchId = emp.branchId;
           _selectedPositionId = emp.positionId;
           _selectedStatus = emp.status.toLowerCase();
         } else {
           // Defaults for new employee
-          _joinDateController.text = DateTime.now().toIso8601String().split('T')[0];
-          _contractStartDateController.text = DateTime.now().toIso8601String().split('T')[0];
+          _joinDateController.text =
+              DateTime.now().toIso8601String().split('T')[0];
+          _contractStartDateController.text =
+              DateTime.now().toIso8601String().split('T')[0];
         }
-        
+
         _isLoading = false;
       });
     } catch (e) {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat data referensi form: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal memuat data referensi form: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -153,7 +159,9 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
       'positionId': _selectedPositionId,
       'tanggal_gabung': _joinDateController.text,
       'tanggal_mulai_kontrak': _contractStartDateController.text,
-      'tanggal_akhir_kontrak': _contractEndDateController.text.isEmpty ? null : _contractEndDateController.text,
+      'tanggal_akhir_kontrak': _contractEndDateController.text.isEmpty
+          ? null
+          : _contractEndDateController.text,
       'status': _selectedStatus,
     };
 
@@ -162,7 +170,9 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
         await _employeeService.update(widget.employee!.id, payload);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Karyawan berhasil diperbarui'), backgroundColor: AppColors.teal),
+            const SnackBar(
+                content: Text('Karyawan berhasil diperbarui'),
+                backgroundColor: AppColors.teal),
           );
           Navigator.pop(context, true);
         }
@@ -170,7 +180,9 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
         await _employeeService.create(payload);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Karyawan berhasil ditambahkan'), backgroundColor: AppColors.teal),
+            const SnackBar(
+                content: Text('Karyawan berhasil ditambahkan'),
+                backgroundColor: AppColors.teal),
           );
           Navigator.pop(context, true);
         }
@@ -179,7 +191,9 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
       if (mounted) {
         setState(() => _isSubmitting = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal menyimpan data: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal menyimpan data: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -223,7 +237,10 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                           keyboardType: TextInputType.number,
                           style: const TextStyle(fontSize: 13),
                           decoration: _buildInputDecoration('Cth: 20261002'),
-                          validator: (value) => value == null || value.trim().isEmpty ? 'NIK wajib diisi' : null,
+                          validator: (value) =>
+                              value == null || value.trim().isEmpty
+                                  ? 'NIK wajib diisi'
+                                  : null,
                         ),
                         const SizedBox(height: 16),
 
@@ -232,8 +249,12 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                         TextFormField(
                           controller: _nameController,
                           style: const TextStyle(fontSize: 13),
-                          decoration: _buildInputDecoration('Cth: Teguh Afandi'),
-                          validator: (value) => value == null || value.trim().isEmpty ? 'Nama lengkap wajib diisi' : null,
+                          decoration:
+                              _buildInputDecoration('Cth: Teguh Afandi'),
+                          validator: (value) =>
+                              value == null || value.trim().isEmpty
+                                  ? 'Nama lengkap wajib diisi'
+                                  : null,
                         ),
                         const SizedBox(height: 16),
 
@@ -241,19 +262,27 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                         _buildLabel('AKUN PENGGUNA TERKAIT'),
                         const SizedBox(height: 6),
                         DropdownButtonFormField<int?>(
-                          value: _selectedUserId,
+                          initialValue: _selectedUserId,
                           isExpanded: true,
-                          style: const TextStyle(fontSize: 13, color: AppColors.slate800),
+                          style: const TextStyle(
+                              fontSize: 13, color: AppColors.slate800),
                           decoration: _buildInputDecoration('Pilih akun user'),
                           items: [
-                            const DropdownMenuItem<int?>(value: null, child: Text('Tanpa Akun (Unlinked)', style: TextStyle(fontSize: 13))),
+                            const DropdownMenuItem<int?>(
+                                value: null,
+                                child: Text('Tanpa Akun (Unlinked)',
+                                    style: TextStyle(fontSize: 13))),
                             ..._users.map((u) => DropdownMenuItem<int?>(
                                   value: u.id,
-                                  child: Text('${u.name} (${u.email})', style: const TextStyle(fontSize: 13)),
+                                  child: Text('${u.name} (${u.email})',
+                                      style: const TextStyle(fontSize: 13)),
                                 )),
                           ],
-                          onChanged: (val) => setState(() => _selectedUserId = val),
-                          validator: (value) => value == null ? 'Silakan pilih user terkait' : null,
+                          onChanged: (val) =>
+                              setState(() => _selectedUserId = val),
+                          validator: (value) => value == null
+                              ? 'Silakan pilih user terkait'
+                              : null,
                         ),
                         const SizedBox(height: 16),
 
@@ -261,34 +290,42 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                         _buildLabel('CABANG PENEMPATAN'),
                         const SizedBox(height: 6),
                         DropdownButtonFormField<int?>(
-                          value: _selectedBranchId,
-                          style: const TextStyle(fontSize: 13, color: AppColors.slate800),
+                          initialValue: _selectedBranchId,
+                          style: const TextStyle(
+                              fontSize: 13, color: AppColors.slate800),
                           decoration: _buildInputDecoration('Pilih cabang'),
                           items: _branches
                               .map((b) => DropdownMenuItem<int?>(
                                     value: b.id,
-                                    child: Text('${b.name} (${b.code})', style: const TextStyle(fontSize: 13)),
+                                    child: Text('${b.name} (${b.code})',
+                                        style: const TextStyle(fontSize: 13)),
                                   ))
                               .toList(),
-                          onChanged: (val) => setState(() => _selectedBranchId = val),
-                          validator: (value) => value == null ? 'Cabang wajib dipilih' : null,
+                          onChanged: (val) =>
+                              setState(() => _selectedBranchId = val),
+                          validator: (value) =>
+                              value == null ? 'Cabang wajib dipilih' : null,
                         ),
                         const SizedBox(height: 16),
 
                         _buildLabel('JABATAN (POSITION)'),
                         const SizedBox(height: 6),
                         DropdownButtonFormField<int?>(
-                          value: _selectedPositionId,
-                          style: const TextStyle(fontSize: 13, color: AppColors.slate800),
+                          initialValue: _selectedPositionId,
+                          style: const TextStyle(
+                              fontSize: 13, color: AppColors.slate800),
                           decoration: _buildInputDecoration('Pilih jabatan'),
                           items: _positions
                               .map((p) => DropdownMenuItem<int?>(
                                     value: p.id,
-                                    child: Text('${p.name} (Lvl ${p.level})', style: const TextStyle(fontSize: 13)),
+                                    child: Text('${p.name} (Lvl ${p.level})',
+                                        style: const TextStyle(fontSize: 13)),
                                   ))
                               .toList(),
-                          onChanged: (val) => setState(() => _selectedPositionId = val),
-                          validator: (value) => value == null ? 'Jabatan wajib dipilih' : null,
+                          onChanged: (val) =>
+                              setState(() => _selectedPositionId = val),
+                          validator: (value) =>
+                              value == null ? 'Jabatan wajib dipilih' : null,
                         ),
                         const SizedBox(height: 16),
 
@@ -299,8 +336,12 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                           controller: _addressController,
                           maxLines: 2,
                           style: const TextStyle(fontSize: 13),
-                          decoration: _buildInputDecoration('Alamat tinggal atau nomor HP...'),
-                          validator: (value) => value == null || value.trim().isEmpty ? 'Alamat wajib diisi' : null,
+                          decoration: _buildInputDecoration(
+                              'Alamat tinggal atau nomor HP...'),
+                          validator: (value) =>
+                              value == null || value.trim().isEmpty
+                                  ? 'Alamat wajib diisi'
+                                  : null,
                         ),
                         const SizedBox(height: 16),
 
@@ -317,11 +358,19 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                                     controller: _joinDateController,
                                     readOnly: true,
                                     style: const TextStyle(fontSize: 13),
-                                    decoration: _buildInputDecoration('Pilih tanggal').copyWith(
-                                      suffixIcon: const Icon(Icons.calendar_today, size: 16),
+                                    decoration:
+                                        _buildInputDecoration('Pilih tanggal')
+                                            .copyWith(
+                                      suffixIcon: const Icon(
+                                          Icons.calendar_today,
+                                          size: 16),
                                     ),
-                                    onTap: () => _selectDate(_joinDateController),
-                                    validator: (value) => value == null || value.isEmpty ? 'Wajib diisi' : null,
+                                    onTap: () =>
+                                        _selectDate(_joinDateController),
+                                    validator: (value) =>
+                                        value == null || value.isEmpty
+                                            ? 'Wajib diisi'
+                                            : null,
                                   ),
                                 ],
                               ),
@@ -337,11 +386,19 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                                     controller: _contractStartDateController,
                                     readOnly: true,
                                     style: const TextStyle(fontSize: 13),
-                                    decoration: _buildInputDecoration('Pilih tanggal').copyWith(
-                                      suffixIcon: const Icon(Icons.calendar_today, size: 16),
+                                    decoration:
+                                        _buildInputDecoration('Pilih tanggal')
+                                            .copyWith(
+                                      suffixIcon: const Icon(
+                                          Icons.calendar_today,
+                                          size: 16),
                                     ),
-                                    onTap: () => _selectDate(_contractStartDateController),
-                                    validator: (value) => value == null || value.isEmpty ? 'Wajib diisi' : null,
+                                    onTap: () => _selectDate(
+                                        _contractStartDateController),
+                                    validator: (value) =>
+                                        value == null || value.isEmpty
+                                            ? 'Wajib diisi'
+                                            : null,
                                   ),
                                 ],
                               ),
@@ -356,8 +413,10 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                           controller: _contractEndDateController,
                           readOnly: true,
                           style: const TextStyle(fontSize: 13),
-                          decoration: _buildInputDecoration('Pilih tanggal').copyWith(
-                            suffixIcon: const Icon(Icons.calendar_today, size: 16),
+                          decoration:
+                              _buildInputDecoration('Pilih tanggal').copyWith(
+                            suffixIcon:
+                                const Icon(Icons.calendar_today, size: 16),
                           ),
                           onTap: () => _selectDate(_contractEndDateController),
                         ),
@@ -367,15 +426,23 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                         _buildLabel('STATUS KEAKTIFAN'),
                         const SizedBox(height: 6),
                         DropdownButtonFormField<String>(
-                          value: _selectedStatus,
-                          style: const TextStyle(fontSize: 13, color: AppColors.slate800),
+                          initialValue: _selectedStatus,
+                          style: const TextStyle(
+                              fontSize: 13, color: AppColors.slate800),
                           decoration: _buildInputDecoration('Pilih status'),
                           items: const [
-                            DropdownMenuItem(value: 'aktif', child: Text('Aktif', style: TextStyle(fontSize: 13))),
-                            DropdownMenuItem(value: 'nonaktif', child: Text('Nonaktif', style: TextStyle(fontSize: 13))),
+                            DropdownMenuItem(
+                                value: 'aktif',
+                                child: Text('Aktif',
+                                    style: TextStyle(fontSize: 13))),
+                            DropdownMenuItem(
+                                value: 'nonaktif',
+                                child: Text('Nonaktif',
+                                    style: TextStyle(fontSize: 13))),
                           ],
                           onChanged: (val) {
-                            if (val != null) setState(() => _selectedStatus = val);
+                            if (val != null)
+                              setState(() => _selectedStatus = val);
                           },
                         ),
                         const SizedBox(height: 32),
@@ -387,12 +454,16 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12)),
                             ),
                             onPressed: _isSubmitting ? null : _saveForm,
                             child: _isSubmitting
-                                ? const CustomLoader(size: 20, color: Colors.white)
-                                : const Text('Simpan Data Karyawan', style: TextStyle(fontWeight: FontWeight.bold)),
+                                ? const CustomLoader(
+                                    size: 20, color: Colors.white)
+                                : const Text('Simpan Data Karyawan',
+                                    style:
+                                        TextStyle(fontWeight: FontWeight.bold)),
                           ),
                         ),
                       ],

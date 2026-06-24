@@ -62,7 +62,7 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
       final listRes = await _vendorService.getAll();
       setState(() {
         _vendors = listRes['data'] as List<Vendor>;
-        
+
         if (isEditMode) {
           final it = widget.item!;
           _nameController.text = it.name;
@@ -83,7 +83,9 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat vendor: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal memuat vendor: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -110,7 +112,9 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
         await _itemService.update(widget.item!.id, payload);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Barang berhasil diperbarui'), backgroundColor: AppColors.teal),
+            const SnackBar(
+                content: Text('Barang berhasil diperbarui'),
+                backgroundColor: AppColors.teal),
           );
           Navigator.pop(context, true);
         }
@@ -118,7 +122,9 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
         await _itemService.create(payload);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Barang berhasil ditambahkan'), backgroundColor: AppColors.teal),
+            const SnackBar(
+                content: Text('Barang berhasil ditambahkan'),
+                backgroundColor: AppColors.teal),
           );
           Navigator.pop(context, true);
         }
@@ -127,7 +133,9 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
       if (mounted) {
         setState(() => _isSubmitting = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal menyimpan: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal menyimpan: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -169,8 +177,11 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                           controller: _skuController,
                           style: const TextStyle(fontSize: 13),
                           textCapitalization: TextCapitalization.characters,
-                          decoration: _buildInputDecoration('Cth: KERTAS-A4, MOUSE-LOGI'),
-                          validator: (v) => v == null || v.trim().isEmpty ? 'SKU wajib diisi' : null,
+                          decoration: _buildInputDecoration(
+                              'Cth: KERTAS-A4, MOUSE-LOGI'),
+                          validator: (v) => v == null || v.trim().isEmpty
+                              ? 'SKU wajib diisi'
+                              : null,
                         ),
                         const SizedBox(height: 16),
 
@@ -179,8 +190,11 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                         TextFormField(
                           controller: _nameController,
                           style: const TextStyle(fontSize: 13),
-                          decoration: _buildInputDecoration('Cth: Kertas HVS A4 80gr'),
-                          validator: (v) => v == null || v.trim().isEmpty ? 'Nama barang wajib diisi' : null,
+                          decoration:
+                              _buildInputDecoration('Cth: Kertas HVS A4 80gr'),
+                          validator: (v) => v == null || v.trim().isEmpty
+                              ? 'Nama barang wajib diisi'
+                              : null,
                         ),
                         const SizedBox(height: 16),
 
@@ -209,21 +223,29 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                                         'Marketing',
                                         'General',
                                       ];
-                                      if (!categories.contains(_selectedCategory)) {
+                                      if (!categories
+                                          .contains(_selectedCategory)) {
                                         categories.add(_selectedCategory);
                                       }
                                       return DropdownButtonFormField<String>(
-                                        value: _selectedCategory,
-                                        style: const TextStyle(fontSize: 13, color: AppColors.slate800),
-                                        decoration: _buildInputDecoration('Pilih'),
+                                        initialValue: _selectedCategory,
+                                        style: const TextStyle(
+                                            fontSize: 13,
+                                            color: AppColors.slate800),
+                                        decoration:
+                                            _buildInputDecoration('Pilih'),
                                         items: categories.map((cat) {
                                           return DropdownMenuItem<String>(
                                             value: cat,
-                                            child: Text(cat, style: const TextStyle(fontSize: 13)),
+                                            child: Text(cat,
+                                                style: const TextStyle(
+                                                    fontSize: 13)),
                                           );
                                         }).toList(),
                                         onChanged: (v) {
-                                          if (v != null) setState(() => _selectedCategory = v);
+                                          if (v != null)
+                                            setState(
+                                                () => _selectedCategory = v);
                                         },
                                       );
                                     },
@@ -241,8 +263,12 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                                   TextFormField(
                                     controller: _unitController,
                                     style: const TextStyle(fontSize: 13),
-                                    decoration: _buildInputDecoration('Cth: pcs, rim, box'),
-                                    validator: (v) => v == null || v.trim().isEmpty ? 'Satuan wajib diisi' : null,
+                                    decoration: _buildInputDecoration(
+                                        'Cth: pcs, rim, box'),
+                                    validator: (v) =>
+                                        v == null || v.trim().isEmpty
+                                            ? 'Satuan wajib diisi'
+                                            : null,
                                   ),
                                 ],
                               ),
@@ -259,8 +285,10 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                           keyboardType: TextInputType.number,
                           decoration: _buildInputDecoration('Cth: 75000'),
                           validator: (v) {
-                            if (v == null || v.trim().isEmpty) return 'Harga wajib diisi';
-                            if (double.tryParse(v.trim()) == null) return 'Harus berupa angka';
+                            if (v == null || v.trim().isEmpty)
+                              return 'Harga wajib diisi';
+                            if (double.tryParse(v.trim()) == null)
+                              return 'Harus berupa angka';
                             return null;
                           },
                         ),
@@ -269,18 +297,23 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                         _buildLabel('DEFAULT VENDOR SUPPLIER'),
                         const SizedBox(height: 6),
                         DropdownButtonFormField<int?>(
-                          value: _selectedVendorId,
+                          initialValue: _selectedVendorId,
                           isExpanded: true,
-                          style: const TextStyle(fontSize: 13, color: AppColors.slate800),
-                          decoration: _buildInputDecoration('Pilih default vendor'),
+                          style: const TextStyle(
+                              fontSize: 13, color: AppColors.slate800),
+                          decoration:
+                              _buildInputDecoration('Pilih default vendor'),
                           items: _vendors
                               .map((v) => DropdownMenuItem<int?>(
                                     value: v.id,
-                                    child: Text('${v.name} (${v.code})', style: const TextStyle(fontSize: 13)),
+                                    child: Text('${v.name} (${v.code})',
+                                        style: const TextStyle(fontSize: 13)),
                                   ))
                               .toList(),
-                          onChanged: (v) => setState(() => _selectedVendorId = v),
-                          validator: (v) => v == null ? 'Vendor wajib dipilih' : null,
+                          onChanged: (v) =>
+                              setState(() => _selectedVendorId = v),
+                          validator: (v) =>
+                              v == null ? 'Vendor wajib dipilih' : null,
                         ),
                         const SizedBox(height: 16),
 
@@ -290,7 +323,8 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                           controller: _descriptionController,
                           maxLines: 2,
                           style: const TextStyle(fontSize: 13),
-                          decoration: _buildInputDecoration('Spesifikasi barang (opsional)...'),
+                          decoration: _buildInputDecoration(
+                              'Spesifikasi barang (opsional)...'),
                         ),
                         const SizedBox(height: 16),
 
@@ -299,9 +333,11 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                             children: [
                               Checkbox(
                                 value: _isActive,
-                                onChanged: (val) => setState(() => _isActive = val ?? true),
+                                onChanged: (val) =>
+                                    setState(() => _isActive = val ?? true),
                               ),
-                              const Text('Status Aktif', style: TextStyle(fontSize: 13)),
+                              const Text('Status Aktif',
+                                  style: TextStyle(fontSize: 13)),
                             ],
                           ),
                           const SizedBox(height: 16),
@@ -313,12 +349,16 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12)),
                             ),
                             onPressed: _isSubmitting ? null : _saveForm,
                             child: _isSubmitting
-                                ? const CustomLoader(size: 20, color: Colors.white)
-                                : const Text('Simpan Data Barang', style: TextStyle(fontWeight: FontWeight.bold)),
+                                ? const CustomLoader(
+                                    size: 20, color: Colors.white)
+                                : const Text('Simpan Data Barang',
+                                    style:
+                                        TextStyle(fontWeight: FontWeight.bold)),
                           ),
                         ),
                       ],

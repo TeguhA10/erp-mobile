@@ -54,7 +54,8 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
       final positionList = results[2] as List<Position>;
 
       final List<Employee> empList = List<Employee>.from(empRes['data'] ?? []);
-      final active = empList.where((e) => e.status.toLowerCase() == 'aktif').toList();
+      final active =
+          empList.where((e) => e.status.toLowerCase() == 'aktif').toList();
       final branchCount = branchList.length;
 
       // Extract unique divisions from positions
@@ -65,14 +66,18 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
           .toList();
       final divisionCount = uniqueDivisions.length;
 
-      final List<Map<String, dynamic>> breakdown = uniqueDivisions.map((divName) {
-        final count = active.where((e) => e.division.toLowerCase() == divName.toLowerCase()).length;
+      final List<Map<String, dynamic>> breakdown =
+          uniqueDivisions.map((divName) {
+        final count = active
+            .where((e) => e.division.toLowerCase() == divName.toLowerCase())
+            .length;
         return {
           'name': divName,
           'count': count,
         };
       }).toList();
-      breakdown.sort((a, b) => (b['count'] as int).compareTo(a['count'] as int));
+      breakdown
+          .sort((a, b) => (b['count'] as int).compareTo(a['count'] as int));
 
       // Expiring contracts within 30 days of '2026-06-12' (matching fe-host)
       final today = DateTime.parse('2026-06-12');
@@ -84,7 +89,8 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
           try {
             final end = DateTime.parse(emp.contractEnd!);
             if ((end.isAfter(today) || end.isAtSameMomentAs(today)) &&
-                (end.isBefore(thirtyDaysLater) || end.isAtSameMomentAs(thirtyDaysLater))) {
+                (end.isBefore(thirtyDaysLater) ||
+                    end.isAtSameMomentAs(thirtyDaysLater))) {
               final diffDays = end.difference(today).inDays;
               expiring.add({
                 'employee': emp,
@@ -96,7 +102,8 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
           }
         }
       }
-      expiring.sort((a, b) => (a['daysLeft'] as int).compareTo(b['daysLeft'] as int));
+      expiring.sort(
+          (a, b) => (a['daysLeft'] as int).compareTo(b['daysLeft'] as int));
 
       setState(() {
         _activeEmployees = active.length;
@@ -155,12 +162,16 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.error_outline, size: 54, color: AppColors.rose),
+                        const Icon(Icons.error_outline,
+                            size: 54, color: AppColors.rose),
                         const SizedBox(height: 16),
                         Text(
                           _error,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.rose, fontSize: 14),
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.rose,
+                              fontSize: 14),
                         ),
                         const SizedBox(height: 16),
                         ElevatedButton(
@@ -205,14 +216,18 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
       physics: const NeverScrollableScrollPhysics(),
       childAspectRatio: 1.05,
       children: [
-        _buildSummaryCard(Icons.people_outline, AppColors.primary, 'Karyawan Aktif', '$_activeEmployees'),
-        _buildSummaryCard(Icons.storefront_outlined, AppColors.teal, 'Jumlah Cabang', '$_totalBranches'),
-        _buildSummaryCard(Icons.account_tree_outlined, Colors.purple, 'Jumlah Divisi', '$_totalDivisions'),
+        _buildSummaryCard(Icons.people_outline, AppColors.primary,
+            'Karyawan Aktif', '$_activeEmployees'),
+        _buildSummaryCard(Icons.storefront_outlined, AppColors.teal,
+            'Jumlah Cabang', '$_totalBranches'),
+        _buildSummaryCard(Icons.account_tree_outlined, Colors.purple,
+            'Jumlah Divisi', '$_totalDivisions'),
       ],
     );
   }
 
-  Widget _buildSummaryCard(IconData icon, Color color, String label, String value) {
+  Widget _buildSummaryCard(
+      IconData icon, Color color, String label, String value) {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -244,14 +259,17 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
             children: [
               Text(
                 label,
-                style: const TextStyle(fontSize: 9, color: AppColors.slate400, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                    fontSize: 9,
+                    color: AppColors.slate400,
+                    fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 1),
               Text(
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: AppColors.slate800,
@@ -281,7 +299,10 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
               SizedBox(width: 8),
               Text(
                 'Karyawan per Divisi',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.slate800),
+                style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.slate800),
               ),
             ],
           ),
@@ -300,7 +321,8 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
               itemBuilder: (context, index) {
                 final div = _divisionBreakdown[index];
                 final count = div['count'] as int;
-                final percentage = _activeEmployees > 0 ? (count / _activeEmployees) : 0.0;
+                final percentage =
+                    _activeEmployees > 0 ? (count / _activeEmployees) : 0.0;
 
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -313,13 +335,19 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
                             div['name'] as String,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.slate700),
+                            style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.slate700),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Text(
                           '$count Karyawan',
-                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.slate500),
+                          style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500),
                         ),
                       ],
                     ),
@@ -330,7 +358,8 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
                         value: percentage,
                         minHeight: 8,
                         backgroundColor: AppColors.slate100,
-                        valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                        valueColor: const AlwaysStoppedAnimation<Color>(
+                            AppColors.primary),
                       ),
                     ),
                   ],
@@ -355,11 +384,15 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
         children: [
           const Row(
             children: [
-              Icon(Icons.warning_amber_rounded, color: AppColors.amber, size: 18),
+              Icon(Icons.warning_amber_rounded,
+                  color: AppColors.amber, size: 18),
               SizedBox(width: 8),
               Text(
                 'Kontrak Berakhir (30 Hari)',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.slate800),
+                style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.slate800),
               ),
             ],
           ),
@@ -370,11 +403,15 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
                 padding: EdgeInsets.symmetric(vertical: 24),
                 child: Column(
                   children: [
-                    Icon(Icons.calendar_today_outlined, size: 36, color: AppColors.slate300),
+                    Icon(Icons.calendar_today_outlined,
+                        size: 36, color: AppColors.slate300),
                     SizedBox(height: 8),
                     Text(
                       'Tidak ada kontrak yang berakhir dalam 30 hari ke depan.',
-                      style: TextStyle(color: AppColors.slate400, fontSize: 11, fontWeight: FontWeight.w500),
+                      style: TextStyle(
+                          color: AppColors.slate400,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -397,7 +434,8 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => EmployeeDetailScreen(employeeId: emp.id),
+                        builder: (context) =>
+                            EmployeeDetailScreen(employeeId: emp.id),
                       ),
                     );
                   },
@@ -414,11 +452,18 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
                         CircleAvatar(
                           radius: 18,
                           backgroundColor: AppColors.primaryLight,
-                          backgroundImage: emp.photo.startsWith('http') ? NetworkImage(emp.photo) : null,
+                          backgroundImage: emp.photo.startsWith('http')
+                              ? NetworkImage(emp.photo)
+                              : null,
                           child: !emp.photo.startsWith('http')
                               ? Text(
-                                  emp.name.isNotEmpty ? emp.name[0].toUpperCase() : 'E',
-                                  style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 12),
+                                  emp.name.isNotEmpty
+                                      ? emp.name[0].toUpperCase()
+                                      : 'E',
+                                  style: const TextStyle(
+                                      color: AppColors.primary,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12),
                                 )
                               : null,
                         ),
@@ -431,14 +476,18 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
                                 emp.name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.slate800),
+                                style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.slate800),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 '${emp.positionName} • ${emp.branchName}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 10, color: AppColors.slate500),
+                                style: const TextStyle(
+                                    fontSize: 10, color: AppColors.slate500),
                               ),
                             ],
                           ),
@@ -448,25 +497,36 @@ class _HrisDashboardScreenState extends State<HrisDashboardScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: daysLeft <= 15 ? AppColors.roseLight : AppColors.amberLight,
+                                color: daysLeft <= 15
+                                    ? AppColors.roseLight
+                                    : AppColors.amberLight,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: daysLeft <= 15 ? AppColors.rose.withOpacity(0.2) : AppColors.amber.withOpacity(0.2)),
+                                border: Border.all(
+                                    color: daysLeft <= 15
+                                        ? AppColors.rose.withOpacity(0.2)
+                                        : AppColors.amber.withOpacity(0.2)),
                               ),
                               child: Text(
                                 '$daysLeft hari lagi',
                                 style: TextStyle(
                                   fontSize: 9,
                                   fontWeight: FontWeight.bold,
-                                  color: daysLeft <= 15 ? AppColors.rose : AppColors.amberDark,
+                                  color: daysLeft <= 15
+                                      ? AppColors.rose
+                                      : AppColors.amberDark,
                                 ),
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               _formatDate(emp.contractEnd),
-                              style: const TextStyle(fontSize: 9, color: AppColors.slate400, fontWeight: FontWeight.w600),
+                              style: const TextStyle(
+                                  fontSize: 9,
+                                  color: AppColors.slate400,
+                                  fontWeight: FontWeight.w600),
                             ),
                           ],
                         )

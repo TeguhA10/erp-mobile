@@ -45,7 +45,9 @@ class _UserListScreenState extends State<UserListScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat data user: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal memuat data user: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -54,7 +56,9 @@ class _UserListScreenState extends State<UserListScreen> {
   Future<void> _toggleUserStatus(User u, int currentUserId) async {
     if (u.id == currentUserId) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Anda tidak dapat menonaktifkan akun Anda sendiri.'), backgroundColor: AppColors.rose),
+        const SnackBar(
+            content: Text('Anda tidak dapat menonaktifkan akun Anda sendiri.'),
+            backgroundColor: AppColors.rose),
       );
       return;
     }
@@ -67,7 +71,9 @@ class _UserListScreenState extends State<UserListScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal mengubah status: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal mengubah status: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -88,10 +94,12 @@ class _UserListScreenState extends State<UserListScreen> {
         return StatefulBuilder(
           builder: (context, setStateDialog) {
             return AlertDialog(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               title: Text(
                 account == null ? 'Tambah User Baru' : 'Ubah User',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               content: Form(
                 key: formKey,
@@ -100,17 +108,26 @@ class _UserListScreenState extends State<UserListScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('NAMA LENGKAP', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('NAMA LENGKAP',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: nameController,
                         style: const TextStyle(fontSize: 13),
                         decoration: _buildInputDecoration('Nama Lengkap'),
-                        validator: (v) => v == null || v.trim().isEmpty ? 'Nama wajib diisi' : null,
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? 'Nama wajib diisi'
+                            : null,
                       ),
                       const SizedBox(height: 12),
-
-                      const Text('ALAMAT EMAIL', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('ALAMAT EMAIL',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: emailController,
@@ -118,68 +135,97 @@ class _UserListScreenState extends State<UserListScreen> {
                         keyboardType: TextInputType.emailAddress,
                         decoration: _buildInputDecoration('email@example.com'),
                         validator: (v) {
-                          if (v == null || v.trim().isEmpty) return 'Email wajib diisi';
-                          if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(v.trim())) return 'Format email tidak valid';
+                          if (v == null || v.trim().isEmpty)
+                            return 'Email wajib diisi';
+                          if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                              .hasMatch(v.trim()))
+                            return 'Format email tidak valid';
                           return null;
                         },
                       ),
                       const SizedBox(height: 12),
-
-                      const Text('ROLE / PERAN AKSES', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('ROLE / PERAN AKSES',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       Builder(
                         builder: (context) {
                           final List<Map<String, String>> roles = [
                             {'value': 'superadmin', 'label': 'Superadmin'},
                             {'value': 'admin_hrd', 'label': 'Admin HRD'},
-                            {'value': 'admin_purchasing', 'label': 'Admin Purchasing (Pusat)'},
+                            {
+                              'value': 'admin_purchasing',
+                              'label': 'Admin Purchasing (Pusat)'
+                            },
                             {'value': 'admin_cabang', 'label': 'Admin Cabang'},
-                            {'value': 'staff_purchasing', 'label': 'Staff Purchasing (Cabang)'},
+                            {
+                              'value': 'staff_purchasing',
+                              'label': 'Staff Purchasing (Cabang)'
+                            },
                             {'value': 'karyawan', 'label': 'Karyawan'},
                           ];
                           if (!roles.any((r) => r['value'] == selectedRole)) {
-                            roles.add({'value': selectedRole, 'label': selectedRole});
+                            roles.add(
+                                {'value': selectedRole, 'label': selectedRole});
                           }
                           return DropdownButtonFormField<String>(
-                            value: selectedRole,
+                            initialValue: selectedRole,
                             isExpanded: true,
-                            style: const TextStyle(fontSize: 13, color: AppColors.slate800),
+                            style: const TextStyle(
+                                fontSize: 13, color: AppColors.slate800),
                             decoration: _buildInputDecoration('Pilih Role'),
                             items: roles.map((r) {
                               return DropdownMenuItem<String>(
                                 value: r['value']!,
-                                child: Text(r['label']!, style: const TextStyle(fontSize: 13)),
+                                child: Text(r['label']!,
+                                    style: const TextStyle(fontSize: 13)),
                               );
                             }).toList(),
                             onChanged: (v) {
-                              if (v != null) setStateDialog(() => selectedRole = v);
+                              if (v != null)
+                                setStateDialog(() => selectedRole = v);
                             },
                           );
                         },
                       ),
                       const SizedBox(height: 12),
-
-                      const Text('CABANG PENEMPATAN', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                      const Text('CABANG PENEMPATAN',
+                          style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.slate500)),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<int?>(
-                        value: selectedBranchId,
+                        initialValue: selectedBranchId,
                         isExpanded: true,
-                        style: const TextStyle(fontSize: 13, color: AppColors.slate800),
+                        style: const TextStyle(
+                            fontSize: 13, color: AppColors.slate800),
                         decoration: _buildInputDecoration('Pilih Cabang'),
                         items: [
-                          const DropdownMenuItem<int?>(value: null, child: Text('Tanpa Cabang (Pusat / Global)', style: TextStyle(fontSize: 13))),
+                          const DropdownMenuItem<int?>(
+                              value: null,
+                              child: Text('Tanpa Cabang (Pusat / Global)',
+                                  style: TextStyle(fontSize: 13))),
                           ..._branches.map((b) => DropdownMenuItem<int?>(
                                 value: b.id,
-                                child: Text('${b.name} (${b.code})', style: const TextStyle(fontSize: 13)),
+                                child: Text('${b.name} (${b.code})',
+                                    style: const TextStyle(fontSize: 13)),
                               )),
                         ],
-                        onChanged: (v) => setStateDialog(() => selectedBranchId = v),
+                        onChanged: (v) =>
+                            setStateDialog(() => selectedBranchId = v),
                       ),
                       const SizedBox(height: 12),
-
                       Text(
-                        account == null ? 'PASSWORD AKUN' : 'PASSWORD AKUN (KOSONGKAN JIKA TIDAK DIUBAH)',
-                        style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.slate500),
+                        account == null
+                            ? 'PASSWORD AKUN'
+                            : 'PASSWORD AKUN (KOSONGKAN JIKA TIDAK DIUBAH)',
+                        style: const TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.slate500),
                       ),
                       const SizedBox(height: 6),
                       TextFormField(
@@ -188,8 +234,10 @@ class _UserListScreenState extends State<UserListScreen> {
                         style: const TextStyle(fontSize: 13),
                         decoration: _buildInputDecoration('••••••••'),
                         validator: (v) {
-                          if (account == null && (v == null || v.isEmpty)) return 'Password wajib diisi';
-                          if (v != null && v.isNotEmpty && v.length < 6) return 'Password minimal 6 karakter';
+                          if (account == null && (v == null || v.isEmpty))
+                            return 'Password wajib diisi';
+                          if (v != null && v.isNotEmpty && v.length < 6)
+                            return 'Password minimal 6 karakter';
                           return null;
                         },
                       ),
@@ -198,9 +246,13 @@ class _UserListScreenState extends State<UserListScreen> {
                 ),
               ),
               actions: [
-                TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
+                TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Batal')),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white),
                   onPressed: () async {
                     if (!formKey.currentState!.validate()) return;
                     Navigator.pop(context);
@@ -210,7 +262,9 @@ class _UserListScreenState extends State<UserListScreen> {
                       'email': emailController.text.trim(),
                       'roleId': selectedRole,
                       'branchId': selectedBranchId,
-                      'password': passwordController.text.isNotEmpty ? passwordController.text : null,
+                      'password': passwordController.text.isNotEmpty
+                          ? passwordController.text
+                          : null,
                     };
 
                     try {
@@ -225,7 +279,9 @@ class _UserListScreenState extends State<UserListScreen> {
                       if (mounted) {
                         setState(() => _isLoading = false);
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Gagal menyimpan user: $e'), backgroundColor: AppColors.rose),
+                          SnackBar(
+                              content: Text('Gagal menyimpan user: $e'),
+                              backgroundColor: AppColors.rose),
                         );
                       }
                     }
@@ -272,8 +328,11 @@ class _UserListScreenState extends State<UserListScreen> {
                   itemCount: _users.length,
                   itemBuilder: (context, index) {
                     final u = _users[index];
-                    final branch = _branches.where((b) => b.id == u.branchId).firstOrNull;
-                    final branchText = branch != null ? '${branch.name} (${branch.code})' : 'Pusat (Global)';
+                    final branch =
+                        _branches.where((b) => b.id == u.branchId).firstOrNull;
+                    final branchText = branch != null
+                        ? '${branch.name} (${branch.code})'
+                        : 'Pusat (Global)';
 
                     return Container(
                       margin: const EdgeInsets.only(bottom: 12),
@@ -289,7 +348,10 @@ class _UserListScreenState extends State<UserListScreen> {
                           backgroundColor: AppColors.primaryLight,
                           child: Text(
                             u.name.isNotEmpty ? u.name[0].toUpperCase() : 'U',
-                            style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 18),
+                            style: const TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18),
                           ),
                         ),
                         title: Row(
@@ -297,13 +359,17 @@ class _UserListScreenState extends State<UserListScreen> {
                             Expanded(
                               child: Text(
                                 u.name,
-                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.slate800),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                    color: AppColors.slate800),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
                             const SizedBox(width: 8),
-                            StatusBadge(status: u.active ? 'active' : 'inactive'),
+                            StatusBadge(
+                                status: u.active ? 'active' : 'inactive'),
                           ],
                         ),
                         subtitle: Padding(
@@ -311,19 +377,28 @@ class _UserListScreenState extends State<UserListScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(u.email, style: const TextStyle(fontSize: 11, color: AppColors.slate500)),
+                              Text(u.email,
+                                  style: const TextStyle(
+                                      fontSize: 11, color: AppColors.slate500)),
                               const SizedBox(height: 2),
-                              Text('Cabang: $branchText', style: const TextStyle(fontSize: 11, color: AppColors.slate500)),
+                              Text('Cabang: $branchText',
+                                  style: const TextStyle(
+                                      fontSize: 11, color: AppColors.slate500)),
                               const SizedBox(height: 4),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primaryLight.withOpacity(0.4),
+                                  color:
+                                      AppColors.primaryLight.withOpacity(0.4),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
                                   u.roleId.replaceAll('_', ' ').toUpperCase(),
-                                  style: const TextStyle(fontSize: 9, color: AppColors.primary, fontWeight: FontWeight.bold),
+                                  style: const TextStyle(
+                                      fontSize: 9,
+                                      color: AppColors.primary,
+                                      fontWeight: FontWeight.bold),
                                 ),
                               )
                             ],
@@ -338,9 +413,12 @@ class _UserListScreenState extends State<UserListScreen> {
                             ),
                             Switch(
                               value: u.active,
-                              activeColor: AppColors.teal,
+                              activeThumbColor: AppColors.teal,
                               inactiveTrackColor: AppColors.roseLight,
-                              onChanged: u.id == currentUserId ? null : (val) => _toggleUserStatus(u, currentUserId),
+                              onChanged: u.id == currentUserId
+                                  ? null
+                                  : (val) =>
+                                      _toggleUserStatus(u, currentUserId),
                             )
                           ],
                         ),

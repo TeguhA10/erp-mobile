@@ -26,7 +26,7 @@ class _VendorListScreenState extends State<VendorListScreen> {
   // Filters
   final TextEditingController _searchController = TextEditingController();
   String _selectedStatus = '';
-  
+
   // Pagination
   int _currentPage = 1;
   int _totalPages = 1;
@@ -66,7 +66,9 @@ class _VendorListScreenState extends State<VendorListScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat vendor: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal memuat vendor: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -84,7 +86,8 @@ class _VendorListScreenState extends State<VendorListScreen> {
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<AuthProvider>(context).user;
-    final bool canWrite = user != null && (user.isSuperadmin || user.isAdminPurchasing);
+    final bool canWrite =
+        user != null && (user.isSuperadmin || user.isAdminPurchasing);
 
     return Scaffold(
       backgroundColor: AppColors.slate50,
@@ -134,7 +137,7 @@ class _VendorListScreenState extends State<VendorListScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                
+
                 // Status Dropdown filter
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -145,11 +148,15 @@ class _VendorListScreenState extends State<VendorListScreen> {
                   child: DropdownButton<String>(
                     value: _selectedStatus,
                     underline: const SizedBox.shrink(),
-                    style: const TextStyle(fontSize: 12, color: AppColors.slate700, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.slate700,
+                        fontWeight: FontWeight.bold),
                     items: const [
                       DropdownMenuItem(value: '', child: Text('Semua Status')),
                       DropdownMenuItem(value: 'active', child: Text('Aktif')),
-                      DropdownMenuItem(value: 'inactive', child: Text('Nonaktif')),
+                      DropdownMenuItem(
+                          value: 'inactive', child: Text('Nonaktif')),
                     ],
                     onChanged: (val) {
                       if (val != null) {
@@ -165,21 +172,25 @@ class _VendorListScreenState extends State<VendorListScreen> {
               ],
             ),
           ),
-          
+
           // Vendor List
           Expanded(
             child: _isLoading
                 ? const CustomLoader()
                 : _vendors.isEmpty
-                    ? Center(
+                    ? const Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.business_center_outlined, size: 64, color: AppColors.slate300),
-                            const SizedBox(height: 16),
-                            const Text(
+                            Icon(Icons.business_center_outlined,
+                                size: 64, color: AppColors.slate300),
+                            SizedBox(height: 16),
+                            Text(
                               'Tidak ada data vendor ditemukan',
-                              style: TextStyle(color: AppColors.slate500, fontSize: 14, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  color: AppColors.slate500,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
@@ -210,7 +221,10 @@ class _VendorListScreenState extends State<VendorListScreen> {
                 children: [
                   Text(
                     'Menampilkan ${_vendors.length} dari $_totalCount',
-                    style: const TextStyle(color: AppColors.slate500, fontSize: 11, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        color: AppColors.slate500,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold),
                   ),
                   Row(
                     children: [
@@ -225,7 +239,8 @@ class _VendorListScreenState extends State<VendorListScreen> {
                       ),
                       Text(
                         '$_currentPage / $_totalPages',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 12),
                       ),
                       IconButton(
                         icon: const Icon(Icons.chevron_right),
@@ -250,7 +265,8 @@ class _VendorListScreenState extends State<VendorListScreen> {
               onPressed: () async {
                 final result = await Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const VendorFormScreen()),
+                  MaterialPageRoute(
+                      builder: (context) => const VendorFormScreen()),
                 );
                 if (result == true) {
                   _fetchVendors();
@@ -285,7 +301,10 @@ class _VendorListScreenState extends State<VendorListScreen> {
           backgroundColor: AppColors.amberLight,
           child: Text(
             vendor.name.isNotEmpty ? vendor.name[0].toUpperCase() : 'V',
-            style: const TextStyle(color: AppColors.amber, fontWeight: FontWeight.bold, fontSize: 18),
+            style: const TextStyle(
+                color: AppColors.amber,
+                fontWeight: FontWeight.bold,
+                fontSize: 18),
           ),
         ),
         title: Row(
@@ -293,7 +312,10 @@ class _VendorListScreenState extends State<VendorListScreen> {
             Expanded(
               child: Text(
                 vendor.name,
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.slate800),
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                    color: AppColors.slate800),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -309,17 +331,23 @@ class _VendorListScreenState extends State<VendorListScreen> {
             children: [
               Text(
                 'KODE: ${vendor.code}',
-                style: const TextStyle(fontFamily: 'monospace', fontSize: 11, color: AppColors.slate500, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 11,
+                    color: AppColors.slate500,
+                    fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
               Row(
                 children: [
-                  const Icon(Icons.contact_phone_outlined, size: 13, color: AppColors.slate400),
+                  const Icon(Icons.contact_phone_outlined,
+                      size: 13, color: AppColors.slate400),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
                       vendor.contact,
-                      style: const TextStyle(fontSize: 11, color: AppColors.slate500),
+                      style: const TextStyle(
+                          fontSize: 11, color: AppColors.slate500),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

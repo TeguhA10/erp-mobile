@@ -17,7 +17,8 @@ class PurchaseOrderListScreen extends StatefulWidget {
   const PurchaseOrderListScreen({super.key});
 
   @override
-  State<PurchaseOrderListScreen> createState() => _PurchaseOrderListScreenState();
+  State<PurchaseOrderListScreen> createState() =>
+      _PurchaseOrderListScreenState();
 }
 
 class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
@@ -74,7 +75,7 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
   Future<void> _fetchPOs() async {
     try {
       setState(() => _isLoading = true);
-      
+
       final res = await _poService.getAll(
         page: _currentPage,
         limit: 10,
@@ -98,7 +99,9 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat PO: $e'), backgroundColor: AppColors.rose),
+          SnackBar(
+              content: Text('Gagal memuat PO: $e'),
+              backgroundColor: AppColors.rose),
         );
       }
     }
@@ -118,7 +121,8 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
   }
 
   String _formatRupiah(double val) {
-    final format = NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
+    final format =
+        NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
     return format.format(val);
   }
 
@@ -138,7 +142,8 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
       firstDate: DateTime(2020),
       lastDate: DateTime(2100),
       initialDateRange: _startDate.isNotEmpty && _endDate.isNotEmpty
-          ? DateTimeRange(start: DateTime.parse(_startDate), end: DateTime.parse(_endDate))
+          ? DateTimeRange(
+              start: DateTime.parse(_startDate), end: DateTime.parse(_endDate))
           : null,
     );
 
@@ -172,7 +177,10 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                     children: [
                       const Text(
                         'Filter Purchase Order',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.slate800),
+                        style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.slate800),
                       ),
                       TextButton(
                         onPressed: () {
@@ -191,55 +199,101 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                   const SizedBox(height: 16),
 
                   // Status
-                  const Text('STATUS PO', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                  const Text('STATUS PO',
+                      style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.slate500)),
                   DropdownButton<String>(
                     value: _selectedStatus.isEmpty ? null : _selectedStatus,
                     isExpanded: true,
-                    hint: const Text('Semua Status', style: TextStyle(fontSize: 13)),
+                    hint: const Text('Semua Status',
+                        style: TextStyle(fontSize: 13)),
                     items: const [
-                      DropdownMenuItem(value: null, child: Text('Semua Status', style: TextStyle(fontSize: 13))),
-                      DropdownMenuItem(value: 'Draft', child: Text('Draft', style: TextStyle(fontSize: 13))),
-                      DropdownMenuItem(value: 'Submitted', child: Text('Submitted', style: TextStyle(fontSize: 13))),
-                      DropdownMenuItem(value: 'Approved', child: Text('Approved', style: TextStyle(fontSize: 13))),
-                      DropdownMenuItem(value: 'Rejected', child: Text('Rejected', style: TextStyle(fontSize: 13))),
-                      DropdownMenuItem(value: 'Received', child: Text('Received', style: TextStyle(fontSize: 13))),
-                      DropdownMenuItem(value: 'Cancelled', child: Text('Cancelled', style: TextStyle(fontSize: 13))),
+                      DropdownMenuItem(
+                          value: null,
+                          child: Text('Semua Status',
+                              style: TextStyle(fontSize: 13))),
+                      DropdownMenuItem(
+                          value: 'Draft',
+                          child: Text('Draft', style: TextStyle(fontSize: 13))),
+                      DropdownMenuItem(
+                          value: 'Submitted',
+                          child: Text('Submitted',
+                              style: TextStyle(fontSize: 13))),
+                      DropdownMenuItem(
+                          value: 'Approved',
+                          child:
+                              Text('Approved', style: TextStyle(fontSize: 13))),
+                      DropdownMenuItem(
+                          value: 'Rejected',
+                          child:
+                              Text('Rejected', style: TextStyle(fontSize: 13))),
+                      DropdownMenuItem(
+                          value: 'Received',
+                          child:
+                              Text('Received', style: TextStyle(fontSize: 13))),
+                      DropdownMenuItem(
+                          value: 'Cancelled',
+                          child: Text('Cancelled',
+                              style: TextStyle(fontSize: 13))),
                     ],
-                    onChanged: (val) => setModalState(() => _selectedStatus = val ?? ''),
+                    onChanged: (val) =>
+                        setModalState(() => _selectedStatus = val ?? ''),
                   ),
                   const SizedBox(height: 12),
 
                   // Branch
-                  const Text('CABANG PEMINTA', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                  const Text('CABANG PEMINTA',
+                      style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.slate500)),
                   DropdownButton<int?>(
                     value: _selectedBranchId,
                     isExpanded: true,
-                    hint: const Text('Semua Cabang', style: TextStyle(fontSize: 13)),
+                    hint: const Text('Semua Cabang',
+                        style: TextStyle(fontSize: 13)),
                     items: [
-                      const DropdownMenuItem<int?>(value: null, child: Text('Semua Cabang', style: TextStyle(fontSize: 13))),
+                      const DropdownMenuItem<int?>(
+                          value: null,
+                          child: Text('Semua Cabang',
+                              style: TextStyle(fontSize: 13))),
                       ..._branches.map((b) => DropdownMenuItem<int?>(
                             value: b.id,
-                            child: Text(b.name, style: const TextStyle(fontSize: 13)),
+                            child: Text(b.name,
+                                style: const TextStyle(fontSize: 13)),
                           )),
                     ],
-                    onChanged: (val) => setModalState(() => _selectedBranchId = val),
+                    onChanged: (val) =>
+                        setModalState(() => _selectedBranchId = val),
                   ),
                   const SizedBox(height: 12),
 
                   // Vendor
-                  const Text('VENDOR SUPPLIER', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.slate500)),
+                  const Text('VENDOR SUPPLIER',
+                      style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.slate500)),
                   DropdownButton<int?>(
                     value: _selectedVendorId,
                     isExpanded: true,
-                    hint: const Text('Semua Vendor', style: TextStyle(fontSize: 13)),
+                    hint: const Text('Semua Vendor',
+                        style: TextStyle(fontSize: 13)),
                     items: [
-                      const DropdownMenuItem<int?>(value: null, child: Text('Semua Vendor', style: TextStyle(fontSize: 13))),
+                      const DropdownMenuItem<int?>(
+                          value: null,
+                          child: Text('Semua Vendor',
+                              style: TextStyle(fontSize: 13))),
                       ..._vendors.map((v) => DropdownMenuItem<int?>(
                             value: v.id,
-                            child: Text(v.name, style: const TextStyle(fontSize: 13)),
+                            child: Text(v.name,
+                                style: const TextStyle(fontSize: 13)),
                           )),
                     ],
-                    onChanged: (val) => setModalState(() => _selectedVendorId = val),
+                    onChanged: (val) =>
+                        setModalState(() => _selectedVendorId = val),
                   ),
                   const SizedBox(height: 24),
 
@@ -247,7 +301,8 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
                     onPressed: () {
@@ -255,7 +310,8 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                       Navigator.pop(context);
                       _fetchPOs();
                     },
-                    child: const Text('Terapkan Filter', style: TextStyle(fontWeight: FontWeight.bold)),
+                    child: const Text('Terapkan Filter',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
                   )
                 ],
               ),
@@ -332,7 +388,8 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                   icon: const Icon(Icons.search, size: 20),
                   onPressed: () {
@@ -343,7 +400,7 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
               ],
             ),
           ),
-          
+
           // Date Range Indicators
           if (_startDate.isNotEmpty && _endDate.isNotEmpty)
             Container(
@@ -354,7 +411,10 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                 children: [
                   Text(
                     'Periode: ${_formatDate(_startDate)} s/d ${_formatDate(_endDate)}',
-                    style: const TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.bold),
                   ),
                   GestureDetector(
                     onTap: () {
@@ -365,7 +425,8 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                       });
                       _fetchPOs();
                     },
-                    child: const Icon(Icons.close, size: 16, color: AppColors.primary),
+                    child: const Icon(Icons.close,
+                        size: 16, color: AppColors.primary),
                   )
                 ],
               ),
@@ -376,15 +437,19 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
             child: _isLoading
                 ? const CustomLoader()
                 : _purchaseOrders.isEmpty
-                    ? Center(
+                    ? const Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.receipt_long_outlined, size: 64, color: AppColors.slate300),
-                            const SizedBox(height: 16),
-                            const Text(
+                            Icon(Icons.receipt_long_outlined,
+                                size: 64, color: AppColors.slate300),
+                            SizedBox(height: 16),
+                            Text(
                               'Tidak ada Purchase Order ditemukan',
-                              style: TextStyle(color: AppColors.slate500, fontSize: 14, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  color: AppColors.slate500,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
@@ -415,7 +480,10 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                 children: [
                   Text(
                     'Menampilkan ${_purchaseOrders.length} dari $_totalCount',
-                    style: const TextStyle(color: AppColors.slate500, fontSize: 11, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        color: AppColors.slate500,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold),
                   ),
                   Row(
                     children: [
@@ -430,7 +498,8 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                       ),
                       Text(
                         '$_currentPage / $_totalPages',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 12),
                       ),
                       IconButton(
                         icon: const Icon(Icons.chevron_right),
@@ -454,7 +523,8 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
         onPressed: () async {
           final result = await Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const PurchaseOrderFormScreen()),
+            MaterialPageRoute(
+                builder: (context) => const PurchaseOrderFormScreen()),
           );
           if (result == true) {
             _fetchPOs();
@@ -488,7 +558,11 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
           children: [
             Text(
               po.poNumber,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, fontFamily: 'monospace', color: AppColors.slate800),
+              style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                  fontFamily: 'monospace',
+                  color: AppColors.slate800),
             ),
             StatusBadge(status: po.status),
           ],
@@ -500,16 +574,21 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.store_outlined, size: 14, color: AppColors.slate400),
+                  const Icon(Icons.store_outlined,
+                      size: 14, color: AppColors.slate400),
                   const SizedBox(width: 4),
-                  Text(po.branchName, style: const TextStyle(fontSize: 11, color: AppColors.slate500)),
+                  Text(po.branchName,
+                      style: const TextStyle(
+                          fontSize: 11, color: AppColors.slate500)),
                   const SizedBox(width: 14),
-                  const Icon(Icons.business_center_outlined, size: 14, color: AppColors.slate400),
+                  const Icon(Icons.business_center_outlined,
+                      size: 14, color: AppColors.slate400),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
                       po.vendorName,
-                      style: const TextStyle(fontSize: 11, color: AppColors.slate500),
+                      style: const TextStyle(
+                          fontSize: 11, color: AppColors.slate500),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -522,11 +601,15 @@ class _PurchaseOrderListScreenState extends State<PurchaseOrderListScreen> {
                 children: [
                   Text(
                     'Diajukan: ${_formatDate(po.createdAt)}',
-                    style: const TextStyle(fontSize: 11, color: AppColors.slate400),
+                    style: const TextStyle(
+                        fontSize: 11, color: AppColors.slate400),
                   ),
                   Text(
                     _formatRupiah(po.totalAmount),
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: AppColors.slate800),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        color: AppColors.slate800),
                   )
                 ],
               )
